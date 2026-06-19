@@ -1,0 +1,33 @@
+﻿# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+*.log
+
+# Alembic
+alembic/versions/__pycache__/
+
+# Docker
+*.pid
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Uploaded sample data
+*.csv.bak
+
+# Test/coverage
+.pytest_cache/
+.coverage
+htmlcov/
