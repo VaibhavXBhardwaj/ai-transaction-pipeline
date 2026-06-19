@@ -8,7 +8,7 @@
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-txn_pass}
       POSTGRES_DB: ${POSTGRES_DB:-txn_pipeline}
     ports:
-      - "5432:5432"
+      - "5436:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -22,7 +22,7 @@
     container_name: txn_redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "6383:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -38,7 +38,7 @@
     env_file:
       - .env
     ports:
-      - "8000:8000"
+      - "8002:8000"
     depends_on:
       postgres:
         condition: service_healthy
