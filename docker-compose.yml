@@ -47,6 +47,7 @@
     volumes:
       - ./app:/code/app
       - ./alembic:/code/alembic
+      - uploads_data:/code/uploads
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
   worker:
@@ -64,7 +65,9 @@
         condition: service_healthy
     volumes:
       - ./app:/code/app
+      - uploads_data:/code/uploads
     command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2
 
 volumes:
   postgres_data:
+  uploads_data:
